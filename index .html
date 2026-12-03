@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -33,16 +34,18 @@
 
   /* ===== trang ===== */
   .page{
-    position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+    position:fixed;inset:0;z-index:5;display:flex;
     padding:20px;overflow-y:auto;
     opacity:0;pointer-events:none;filter:blur(14px);
     transform:scale(.9) translateY(40px);
     transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1), filter 1s ease;
   }
+  .page > *{margin:auto} /* canh giữa, không bị mất phần trên ở màn hình nhỏ */
   .page.active{opacity:1;pointer-events:auto;filter:none;transform:none}
   .page.leave{opacity:0;filter:blur(14px);transform:scale(1.12) translateY(-40px)}
 
   /* ===== trang 1 ===== */
+  #page1{cursor:pointer}
   .intro{text-align:center;padding:30px 24px 26px;border-radius:32px;max-width:340px;width:100%;
     background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border:1.5px solid rgba(255,255,255,.8);
@@ -72,7 +75,8 @@
 
   .tap-hint{
     position:fixed;bottom:max(28px,env(safe-area-inset-bottom));left:50%;z-index:30;white-space:nowrap;
-    background:rgba(255,255,255,.75);backdrop-filter:blur(8px);
+    pointer-events:none; /* chạm vào dòng gợi ý vẫn ăn */
+    background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     padding:12px 24px;font-size:16px;font-weight:700;border-radius:999px;color:var(--deep);
     box-shadow:0 6px 20px rgba(194,24,91,.25);
     animation:pulse 1.8s infinite}
@@ -83,7 +87,7 @@
 
   /* nút nhạc */
   .music{
-    position:fixed;top:12px;right:12px;z-index:60;width:44px;height:44px;border:0;border-radius:50%;
+    position:fixed;top:12px;right:12px;z-index:90;width:44px;height:44px;border:0;border-radius:50%;
     background:rgba(255,255,255,.8);box-shadow:0 4px 14px rgba(194,24,91,.25);
     display:none;align-items:center;justify-content:center;gap:3px;cursor:pointer}
   .music.show{display:flex}
@@ -150,8 +154,7 @@
   .btn.hidden{display:none}
 
   /* ===== trang 3 ===== */
-  #page3{align-items:flex-start}
-  .final{width:100%;max-width:440px;margin:0 auto;text-align:center;padding:18px 0 50px}
+  .final{width:100%;max-width:440px;text-align:center;padding:18px 0 50px}
   .halo{position:relative;width:124px;height:124px;margin:0 auto 14px}
   .halo::before{content:"";position:absolute;inset:-8px;border-radius:50%;
     background:conic-gradient(#ff5c9c,#a855f7,#ffb36b,#ff5c9c);animation:spin 5s linear infinite;filter:blur(2px)}
@@ -173,7 +176,7 @@
   .front b{font-size:15px;color:var(--deep);margin-top:6px}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .back{transform:rotateY(180deg);background:linear-gradient(145deg,#ff7eb3,#c77dff);color:#fff;font-size:15px;font-weight:600;line-height:1.45;text-align:center}
-  .big-heart{display:inline-block;margin-top:28px;font-size:78px;cursor:pointer;user-select:none;animation:beat2 1.1s infinite;filter:drop-shadow(0 8px 12px rgba(233,30,99,.4))}
+  .big-heart{display:inline-block;margin-top:28px;font-size:78px;cursor:pointer;user-select:none;-webkit-user-select:none;animation:beat2 1.1s infinite;filter:drop-shadow(0 8px 12px rgba(233,30,99,.4))}
   @keyframes beat2{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
   .love{font-family:"Pacifico",cursive;color:var(--deep);font-size:22px;margin-top:4px}
 </style>
@@ -184,13 +187,13 @@
 <canvas id="confetti"></canvas>
 
 <div class="gif-corner"><img src="./giphy.webp" alt=""></div>
-<button class="music" id="music" aria-label="bật tắt nhạc"><i></i><i></i><i></i></button>
+<button class="music" id="music" type="button" aria-label="bật tắt nhạc"><i></i><i></i><i></i></button>
 
 <!-- TRANG 1 -->
 <div class="page active" id="page1">
   <div class="intro">
     <div class="polaroid">
-      <img src="./hoanglinh.jpg" alt="chang">
+      <img src="./M.jpg" alt="chang">
       <div class="cap">chang đáng yêu 🌷</div>
     </div>
     <h1>Gửi chang đáng yêu 💖</h1>
@@ -214,14 +217,14 @@
       <div class="text" id="typed"></div>
       <div class="sign" id="sign">— người tặng quà này cho Chang 🧸</div>
     </div>
-    <button class="btn hidden" id="next2">Còn nữa nè 🎁</button>
+    <button class="btn hidden" id="next2" type="button">Còn nữa nè 🎁</button>
   </div>
 </div>
 
 <!-- TRANG 3 -->
 <div class="page" id="page3">
   <div class="final">
-    <div class="halo"><img src="./hoanglinh.jpg" alt="chang"></div>
+    <div class="halo"><img src="./M.jpg" alt="chang"></div>
     <h2>Chang ơi ✨</h2>
     <div class="sub">Chạm vào từng thẻ để lật nha 👇</div>
     <div class="cards" id="cards"></div>
@@ -230,9 +233,7 @@
   </div>
 </div>
 
-<audio id="audio" loop preload="auto">
-  <source src="./Tình Yêu Khủng Long (Tijak City Pop Remix).mp3" type="audio/mpeg">
-</audio>
+<audio id="audio" src="./tim.mp3" loop preload="auto"></audio>
 
 <script>
 /* ====== chỉnh nội dung ở đây ====== */
@@ -321,41 +322,45 @@ function goTo(a,b){
   setTimeout(()=>$(b).classList.add('active'),400);
 }
 
+/* nút nhạc: hiển thị đúng trạng thái thật của nhạc */
+audio.addEventListener('play',()=>$('music').classList.remove('off'));
+audio.addEventListener('pause',()=>$('music').classList.add('off'));
+$('music').addEventListener('click',()=>{
+  if(audio.paused) audio.play().catch(()=>{}); else audio.pause();
+});
+
 /* ---- 1 → 2 ---- */
-$('page1').addEventListener('pointerdown',e=>{
+/* dùng 'click' để điện thoại cho phép phát nhạc */
+$('page1').addEventListener('click',e=>{
   if(step!==1) return; step=2;
-  audio.play().catch(()=>{});
-  $('hint').style.display='none'; $('music').classList.add('show');
+  $('music').classList.add('show');
+  audio.play().catch(()=>$('music').classList.add('off'));
+  $('hint').style.display='none';
   startRain(); sparkles(); burst(e.clientX,e.clientY);
   goTo('page1','page2');
-});
-/* nút nhạc */
-$('music').addEventListener('click',()=>{
-  const off=!audio.paused;
-  if(off){audio.pause()} else {audio.play().catch(()=>{})}
-  $('music').classList.toggle('off',off);
 });
 
 /* ---- mở thư ---- */
 let opened=false;
-$('env').addEventListener('click',e=>{
+$('env').addEventListener('click',()=>{
   if(opened) return; opened=true;
   const r=$('env').getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2);
   $('env').classList.add('open'); $('envHint').style.display='none';
   setTimeout(()=>{$('env').classList.add('gone');$('letter').classList.add('show');typeWrite()},1900);
 });
 function typeWrite(){
-  const el=$('typed'); let i=0;
+  const el=$('typed'), chars=Array.from(LETTER); let i=0; // Array.from: không làm vỡ emoji
   const t=setInterval(()=>{
-    el.textContent=LETTER.slice(0,++i);
-    if(i>=LETTER.length){clearInterval(t);$('sign').classList.add('show');
+    el.textContent=chars.slice(0,++i).join('');
+    if(i>=chars.length){clearInterval(t);$('sign').classList.add('show');
       setTimeout(()=>$('next2').classList.remove('hidden'),600)}
   },55);
 }
 
 /* ---- 2 → 3 ---- */
 $('next2').addEventListener('click',()=>{
-  step=3; goTo('page2','page3'); setTimeout(()=>{buildCards();confetti()},900);
+  if(step!==2) return; step=3;
+  goTo('page2','page3'); setTimeout(()=>{buildCards();confetti()},900);
 });
 function buildCards(){
   const box=$('cards'); if(box.children.length) return;
